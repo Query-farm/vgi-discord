@@ -8,7 +8,7 @@
 import type { CatalogDescriptor, VgiFunction } from "@query-farm/vgi";
 import { DISCORD_SECRET_TYPE } from "./discord/api.ts";
 import { MESSAGE_FUNCTIONS } from "./messages.ts";
-import { CATALOG_COMMENT, CATALOG_NAME, CATALOG_TAGS, SCHEMA_DOC_MD, SCHEMA_TAGS, SOURCE_URL } from "./meta.ts";
+import { CATALOG_COMMENT, CATALOG_NAME, CATALOG_TAGS, SCHEMA_COMMENT, SCHEMA_TAGS, SOURCE_URL } from "./meta.ts";
 import { READ_FUNCTIONS } from "./reads.ts";
 import { REFERENCE_FUNCTIONS, REFERENCE_TABLES, UTILITY_FUNCTIONS } from "./utilities.ts";
 import { WRITE_FUNCTIONS } from "./writes.ts";
@@ -77,7 +77,7 @@ export const CATALOG: CatalogDescriptor = {
   schemas: [
     {
       path: ["main"],
-      comment: SCHEMA_DOC_MD,
+      comment: SCHEMA_COMMENT,
       functions: [...FUNCTIONS, ...REFERENCE_FUNCTIONS],
       tables: REFERENCE_TABLES,
       tags: { ...SCHEMA_TAGS, "vgi.example_queries": JSON.stringify(sampleExamples(ALL_EXAMPLES)) },

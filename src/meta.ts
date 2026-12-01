@@ -110,12 +110,20 @@ export const SCHEMA_DOC_LLM =
   "subquery with channel_id and content columns. Scalars cannot take named arguments; table functions can. " +
   AUTH;
 
+/** One-line schema description (the schema comment); the guide lives in vgi.doc_md. */
+export const SCHEMA_COMMENT = "All Discord functions and reference tables.";
+
 export const SCHEMA_DOC_MD =
   "## main\n\n" +
-  "All Discord functions and reference tables.\n\n" +
-  "- **Readers** return rows from the Discord API, streamed page by page.\n" +
-  "- **Writers** post, edit, delete or react and return what Discord created.\n" +
-  "- **Utilities** are pure scalars and reference tables that need no token.";
+  "Every object in this worker lives in `main`, grouped by what it does.\n\n" +
+  "- **Readers** return rows from the Discord API, streamed page by page. Guild-scoped readers take a guild id " +
+  "from `guilds()`; message readers take a channel or thread id from `channels()` or the thread listings.\n" +
+  "- **Message history** takes `before_id` / `after_id` snowflake cursors and a row cap, so you can backfill " +
+  "a channel in windows.\n" +
+  "- **Writers** post, edit, delete or react and return what Discord created. Bulk sending is a table in-out " +
+  "function fed by a subquery with `channel_id` and `content` columns.\n" +
+  "- **Utilities** are pure scalars and reference tables that need no token.\n\n" +
+  "Readers and writers need a bot token in a `discord` secret or `DISCORD_BOT_TOKEN`; utilities work without one.";
 
 export const AGENT_TEST_TASKS = [
   {
