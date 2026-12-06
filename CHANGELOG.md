@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-06)
+
+- Dependency updates:
+  - Bump the npm group across 1 directory with 3 updates (#30)
+  - Bump the actions group with 2 updates (#32)
+
 ## 0.1.0 (unreleased)
 
 Discord worker, built from the VGI TypeScript starter template.
